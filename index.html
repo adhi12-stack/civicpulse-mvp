@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <meta charset="UTF-8">
+  <title>CivicPulse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+
+<!-- Firebase COMPAT SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+
+<!-- Your JS -->
+<script src="script.js"></script>
+
+<body>
+
+
+  <div class="app">
+    
+    <!-- LEFT: REPORT -->
+    <div class="panel left">
+      <h1>CivicPulse</h1>
+      <p class="tagline">
+        Anonymous civic issue reporting in real time
+      </p>
+
+      <textarea id="issueText" placeholder="Describe the issue you are facing..."></textarea>
+      
+
+
+<img id="preview" />
+<button class="location-btn" onclick="getLocation()">
+ Add My Location
+
+</button>
+
+<p id="locationStatus"></p>
+
+
+      <select id="category">
+        <option>Waste</option>
+        <option>Road</option>
+        <option>Water</option>
+        <option>Electricity</option>
+      </select>
+
+      <button onclick="addIssue()">Report Issue</button>
+    </div>
+
+    <!-- RIGHT: FEED -->
+    <div class="panel right">
+      <div id="emptyState" class="empty">
+  <h3>👀 No issues yet</h3>
+  <p>Be the first to report a civic issue in your area.</p>
+</div>
+<div id="issuesList"></div>
+
+    
+      <div id="issuesList"></div>
+    </div>
+
+  </div>
+
+
+
+
+</body>
+</html>
